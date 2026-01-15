@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Video Aids</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { font-family: Arial; text-align: center; }
+#questionBox { display: none; border: 2px solid #333; padding: 20px; width: 60%; margin: 20px auto; background-color: #f4f4f4; }
+button { margin: 6px; padding: 10px 16px; font-size: 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<h2 id="lessonTitle">Lesson Title</h2>
+
+<video id="video" width="720" controls>
+  <source src="videos/Example 5.5b.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+<div id="questionBox">
+  <p id="questionText"></p>
+  <div id="choices"></div>
+</div>
+
+<script>
+/* =============================
+   EDIT LESSON CONTENT HERE
+   ============================= */
+document.getElementById("lessonTitle").textContent = "Friction: Example 5.5a";
+
+const videoFile = "videos/Example 5.5b.mp4";
+
+const questions = [
+  {
+    time: 33,
+    question: "What are your givens?",
+    choices: ["Mass / acceleration / velocity", "Mass / acceleration / coefficient"]
+  },
+
+  {
+    time: 181,
+    question: "Can you mix vertical forces with horizontal forces?",
+    choices: ["True", "False"]
+  },
+  {
+    time: 220,
+    question: "Which formula could you NOT use?",
+    choices: ["F = ma", "w = mg", "f = mu(F)", "v = v0 + at"]
+  }
+];
+
+/* =============================
+   DO NOT EDIT BELOW THIS LINE
+   ============================= */
+const video = document.getElementById("video");
+video.src = videoFile;
+
+const questionBox = document.getElementById("questionBox");
+const questionText = document.getElementById("questionText");
+const choicesDiv = document.getElementById("choices");
+
+let currentQuestion = 0;
+let maxTime = 0;
+
+video.addEventListener("timeupdate", () => {
+  if (currentQuestion < questions.length &&
+      video.currentTime >= questions[currentQuestion].time) {
+    video.pause();
+    showQuestion(questions[currentQuestion]);
+  }
+  if (video.currentTime > maxTime) {
+    maxTime = video.currentTime;
+  }
+});
+
+video.addEventListener("seeking", () => {
+  if (video.currentTime > maxTime) {
+    video.currentTime = maxTime;
+  }
+});
+
+function showQuestion(q) {
+  questionBox.style.display = "block";
+  questionText.textContent = q.question;
+  choicesDiv.innerHTML = "";
+  q.choices.forEach(choice => {
+    const btn = document.createElement("button");
+    btn.textContent = choice;
+    btn.onclick = nextQuestion;
+    choicesDiv.appendChild(btn);
+  });
+}
+
+function nextQuestion() {
+  questionBox.style.display = "none";
+  currentQuestion++;
+  video.play();
+}
+</script>
+
+</body>
+</html>
